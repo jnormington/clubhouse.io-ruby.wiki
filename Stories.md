@@ -35,6 +35,16 @@ Clubhouse::BadRequestError: {"message":"The request included invalid or missing 
 
 ## Updating a story
 
+```
+story = Clubhouse::Story.new(name: "Can't login and get 503", project_id: 17).save
+
+story.story_type = 'bug'
+story.save # Save works for both creating and updating and only sends the attributes which are permitted
+
+=> <#Clubhouse::Story... >
+
+```
+
 ## Finding a story
 
 ```ruby
@@ -63,7 +73,7 @@ story.add_comment('My comment here')
 => [#<Clubhouse::Comment:0x007ffcd41518b8 @text="My comment here", @story_id=696, @author_id="57c75ddd-ad27-4531-8c7d-368d8702cc0d", @created_at... >, <#Clubhouse::Comment>]
 
 story.add_task('Add acceptance spec')
-=> [[#<Clubhouse::Task:0x007ffcd434efd0 @complete=false, @created_at="2016-09-25T16:44:35Z", @description="Write acceptance spec"...>, <#Clubhouse::Task>]
+=> [#<Clubhouse::Task:0x007ffcd434efd0 @complete=false, @created_at="2016-09-25T16:44:35Z", @description="Write acceptance spec"...>, <#Clubhouse::Task>]
 
 ```
 
